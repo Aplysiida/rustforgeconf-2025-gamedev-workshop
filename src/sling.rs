@@ -18,13 +18,13 @@ struct OnShoot;
 pub fn plugin(app: &mut App) {
     app.insert_resource(Sling {
         pos: Vec2::new(-300., -40.),
-        velocity: Vec2::new(1000., 200.),
+        velocity: Vec2::new(100., 200.),
     });
 
     app.add_systems(OnEnter(GameState::Playing), setup);
     app.add_systems(
         Update,
-        (on_mouse_input, touch_input).run_if(in_state(GameState::Playing)),
+        (on_mouse_input, touch_input, update).run_if(in_state(GameState::Playing)),
     );
 
     app.add_observer(on_shoot);
@@ -42,6 +42,23 @@ fn setup(mut commands: Commands, sling: Res<Sling>, assets: Res<GameAssets>) {
         )],
     ));
 }
+
+//draw each frame
+fn update(
+    window: Single<&mut Window>,
+    mut sling: ResMut<Sling>,
+) {
+    //update velocity based on mouse
+    //let it crash for now
+    let cursor_pos = match window.cursor_position() {
+        Some(v) => v,
+        None => return,
+    };
+
+    let new_vel = cursor_pos - sling.pos;
+    sling.velocity = new_vel;
+}
+
 
 fn touch_input(mut commands: Commands, touches: Res<Touches>) {
     if touches.any_just_pressed() {
