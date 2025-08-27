@@ -7,7 +7,7 @@ use bevy::prelude::*;
 use crate::{GameState, loading::GameAssets};
 
 #[derive(Resource)]
-struct Sling {
+pub struct Sling {
     pub pos: Vec2,
     pub velocity: Vec2,
 }
